@@ -1,0 +1,23 @@
+import { type FC, useState } from "react";
+const List: FC = () => {
+  const [items, setItems] = useState<string[]>(["foo", "bar"]);
+  const handleClick = () => {
+    const newItems = items.slice();
+    newItems.unshift("baz");
+    setItems(newItems);
+  };
+  return (
+    <div>
+      <ul>
+        {items.map((item, index) => (
+          <li key={index}>
+            {item}
+            <input type="text" />
+          </li>
+        ))}
+      </ul>
+      <button onClick={handleClick}>+</button>
+    </div>
+  );
+};
+export default List;
